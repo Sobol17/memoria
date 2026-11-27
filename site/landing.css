@@ -701,8 +701,7 @@ h2,
   font-size: 15px;
   line-height: 1.5;
 }
-.footer-directory nav a:hover,
-.footer-bottom a:hover {
+.footer-directory nav a:hover {
   color: var(--wine);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -776,18 +775,46 @@ h2,
   text-underline-offset: 3px;
 }
 .footer-bottom {
+  background: #191818;
+  color: #c3bdb8;
+  font-size: 14px;
+}
+.footer-signature {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px 0;
-  border-top: 1px solid #d8cfc7;
-  font-size: 14px;
-  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding-block: 24px;
 }
 .footer-bottom a {
-  color: var(--ink);
   text-decoration: none;
+}
+.footer-credit {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 44px;
+  width: fit-content;
+}
+.footer-credit-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.footer-credit-name {
+  color: #f3efe9;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.footer-credit-name span {
+  color: #526cff;
+}
+.footer-back:hover,
+.footer-credit:hover .footer-credit-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (max-width: 900px) {
@@ -1074,9 +1101,9 @@ h2,
     padding-bottom: 40px;
     gap: 20px;
   }
-  .footer-bottom {
+  .footer-signature {
     align-items: flex-start;
-    flex-wrap: wrap;
+    flex-direction: column;
     font-size: 13px;
   }
 }
