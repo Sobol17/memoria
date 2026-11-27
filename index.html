@@ -53,134 +53,130 @@
           </div>
         </div>
       </section>
-      <section id="features" class="features wrap">
+      <section id="features" class="features wrap" aria-labelledby="features-title">
         <div class="section-heading">
-          <h2>Ваше рабочее место</h2>
+          <h2 id="features-title">Ваше рабочее место</h2>
           <p>
-            Выберите раздел и посмотрите, как вести заявки, склад и расчёты с
-            сотрудниками.
+            Принимайте обращения семьи, готовьте документы и следите за деньгами бюро.
           </p>
         </div>
-        <div class="module-tabs" role="tablist" aria-label="Раздел CRM">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="module-preview"
-            id="tab-orders"
-            data-id="orders"
+        <div class="workspace-grid">
+          <a
+            class="workspace-card workspace-orders"
+            href="./crm/#orders"
+            aria-labelledby="orders-name"
+            aria-describedby="orders-copy"
           >
-            Заявки
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="module-preview"
-            id="tab-contracts"
-            data-id="contracts"
-          >
-            Договоры
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="module-preview"
-            id="tab-stock"
-            data-id="stock"
-          >
-            Склад
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="module-preview"
-            id="tab-payroll"
-            data-id="payroll"
-          >
-            Зарплата
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="module-preview"
-            id="tab-analytics"
-            data-id="analytics"
-          >
-            Аналитика
-          </button>
-        </div>
-        <div
-          class="module-panel"
-          id="module-preview"
-          role="tabpanel"
-          aria-labelledby="tab-orders"
-        >
-          <div class="panel-copy">
-            <h3 id="module-title">Принимайте заявки</h3>
-            <p id="module-text">
-              Записывайте контакты семьи и дату церемонии. Добавляйте товары и
-              услуги из каталога, чтобы сразу назвать заказчику стоимость.
+            <h3 id="orders-name">Заявки</h3>
+            <p id="orders-copy">
+              Собирайте контакты, дату церемонии и смету в одной карточке.
             </p>
-            <a id="module-link" class="module-link" href="./crm/#orders"
-              >Откройте журнал заявок</a
-            >
-          </div>
-          <div class="mini-crm" data-screen="orders">
-            <div class="mini-toolbar">
-              <span class="mini-brand"
-                ><img
-                  src="./site/mark.svg"
-                  alt=""
-                  width="26"
-                  height="26"
-                />Мемория</span
-              ><span class="mini-demo">Демо CRM</span>
+            <div class="order-ledger">
+              <div class="ledger-line">
+                <span>М-1049</span><strong>Ольга Белова</strong><small>Новая</small>
+              </div>
+              <div class="ledger-line ledger-selected">
+                <span>М-1048</span><strong>Андрей Лебедев</strong><small>В работе</small>
+              </div>
+              <div class="ledger-detail">Кремация <b>22 900 ₽</b></div>
+              <div class="ledger-line">
+                <span>М-1047</span><strong>Наталья Соколова</strong
+                ><small>Договор оформлен</small>
+              </div>
             </div>
-            <table class="sample">
-              <caption id="sample-title">
-                Журнал заявок
-              </caption>
-              <thead>
-                <tr id="sample-head">
-                  <th scope="col">Номер</th>
-                  <th scope="col">Заказчик</th>
-                  <th scope="col">Статус</th>
-                </tr>
-              </thead>
-              <tbody id="sample-table">
-                <tr>
-                  <td>М-1049</td>
-                  <td>Ольга Белова</td>
-                  <td>Новая</td>
-                </tr>
-                <tr>
-                  <td>М-1048</td>
-                  <td>Андрей Лебедев</td>
-                  <td>В работе</td>
-                </tr>
-                <tr>
-                  <td>М-1047</td>
-                  <td>Наталья Соколова</td>
-                  <td>Договор оформлен</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          </a>
+          <a
+            class="workspace-card workspace-contracts"
+            href="./crm/#contracts"
+            aria-labelledby="contracts-name"
+            aria-describedby="contracts-copy"
+          >
+            <h3 id="contracts-name">Договоры</h3>
+            <p id="contracts-copy">
+              Переносите смету в договор. Скачивайте в Word или сразу отправляйте на
+              печать.
+            </p>
+            <div class="contract-stack">
+              <div class="contract-sheet">
+                <div class="contract-letterhead">
+                  <img src="./site/mark.svg" alt="" width="21" height="21" />Мемория
+                </div>
+                <strong>Договор № М-1047</strong>
+                <div class="contract-party">Комплекс услуг · Наталья Соколова</div>
+                <div class="contract-total">
+                  <span>Итого по смете</span><b>43 400 ₽</b>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a
+            class="workspace-card workspace-stock"
+            href="./crm/#stock"
+            aria-labelledby="stock-name"
+            aria-describedby="stock-copy"
+          >
+            <img
+              class="stock-photo"
+              src="./site/lily-wreath.webp"
+              alt=""
+              loading="lazy"
+            />
+            <h3 id="stock-name">Склад</h3>
+            <p id="stock-copy">Проверяйте остатки перед продажей.</p>
+            <div class="stock-tag">
+              <span>Венок из белых лилий</span><strong>19 шт.</strong>
+              <small class="workspace-detail">После продажи одного — 18 шт.</small>
+            </div>
+          </a>
+          <a
+            class="workspace-card workspace-payroll"
+            href="./crm/#payroll"
+            aria-labelledby="payroll-name"
+            aria-describedby="payroll-copy"
+          >
+            <h3 id="payroll-name">Зарплата</h3>
+            <p id="payroll-copy">Считайте ставку и процент агента по каждому заказу.</p>
+            <div class="pay-slip">
+              <span>Анна Миронова · М-1044</span>
+              <strong>3 370 ₽</strong>
+              <div class="pay-breakdown workspace-detail">
+                <span>Ставка <b>1 200 ₽</b></span
+                ><span>Процент <b>2 170 ₽</b></span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="workspace-card workspace-analytics"
+            href="./crm/#analytics"
+            aria-labelledby="analytics-name"
+            aria-describedby="analytics-copy"
+          >
+            <h3 id="analytics-name">Аналитика</h3>
+            <p id="analytics-copy">Сравнивайте выручку по видам заказов.</p>
+            <dl class="revenue-chart">
+              <div style="--share: 100%">
+                <dt>Комплекс услуг</dt>
+                <dd>86 800 ₽</dd>
+              </div>
+              <div style="--share: 28.2%">
+                <dt>Груз 200</dt>
+                <dd>24 500 ₽</dd>
+              </div>
+              <div style="--share: 26.4%">
+                <dt>Кремация</dt>
+                <dd>22 900 ₽</dd>
+              </div>
+              <div style="--share: 1.5%">
+                <dt>Розница</dt>
+                <dd>1 300 ₽</dd>
+              </div>
+            </dl>
+          </a>
         </div>
       </section>
       <section class="process" id="process" aria-labelledby="process-title">
         <div class="wrap process-layout">
-          <div class="journey-heading">
-            <h2 id="process-title">Как проходит заказ</h2>
-            <div class="journey-tools">
-              <button type="button" id="journey-playback" hidden>Пауза</button>
-              <a href="./crm/#order/1044">Открыть заказ М-1044 в CRM</a>
-            </div>
-          </div>
+          <h2 id="process-title">Как проходит заказ</h2>
           <fieldset class="journey-map">
             <legend class="visually-hidden">Выберите этап заказа М-1044</legend>
             <label class="journey-stop">

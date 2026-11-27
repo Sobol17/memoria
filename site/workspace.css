@@ -1,0 +1,343 @@
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+.workspace-card {
+  --inset: clamp(22px, 2.2vw, 36px);
+  --reveal: 1;
+  --shift: 0px;
+  --sheet-angle: -1deg;
+  --ledger-height: 24px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 4;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: var(--inset);
+  color: var(--ink);
+  text-decoration: none;
+}
+.workspace-card::after {
+  content: '↗';
+  position: absolute;
+  top: var(--inset);
+  right: var(--inset);
+  font: normal 23px/1 var(--sans);
+  transition: transform 240ms ease;
+  transform: translate(calc(var(--reveal) * 2px), calc(var(--reveal) * -2px));
+}
+.workspace-card h3 {
+  margin: 0;
+  padding-right: 30px;
+  font: normal clamp(31px, 2.6vw, 42px) / 1.05 var(--serif);
+  letter-spacing: -0.045em;
+}
+.workspace-card > p {
+  max-width: 39ch;
+  margin: 10px 0 24px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.workspace-detail {
+  opacity: var(--reveal);
+  transform: translateY(var(--shift));
+  transition:
+    transform 340ms ease,
+    opacity 240ms ease;
+}
+.workspace-card:focus-visible {
+  z-index: 1;
+  outline: 3px solid #9d704b;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .workspace-card:not(:hover):not(:focus-visible) {
+    --reveal: 0;
+    --shift: 10px;
+    --sheet-angle: -5deg;
+    --ledger-height: 0px;
+  }
+}
+
+.workspace-orders {
+  grid-column: span 7;
+  background: #4a2c3b;
+  color: #fff6ec;
+}
+.workspace-orders > p {
+  color: #ead9db;
+}
+.order-ledger {
+  margin-top: auto;
+  padding-top: 8px;
+  padding-bottom: calc(24px - var(--ledger-height));
+  transition: padding-bottom 280ms ease;
+  font-size: 15px;
+}
+.ledger-line {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-block: 11px;
+  border-top: 1px solid #795b68;
+}
+.ledger-line > span {
+  color: #dcc4cc;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-line strong {
+  font-weight: 400;
+}
+.ledger-line small {
+  color: #eddad3;
+  font-size: 12px;
+  text-align: right;
+}
+.ledger-selected small::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 2px 0;
+  border-radius: 50%;
+  background: #eac297;
+}
+.ledger-detail {
+  height: var(--ledger-height);
+  margin-left: calc(4.2 * 15px + 14px);
+  overflow: hidden;
+  opacity: var(--reveal);
+  color: #e8cdaf;
+  font-size: 13px;
+  transition:
+    height 280ms ease,
+    opacity 240ms ease;
+}
+.ledger-detail b {
+  margin-left: 12px;
+}
+
+.workspace-contracts {
+  grid-column: span 5;
+  background: #e8ded1;
+  padding-bottom: 0;
+}
+.contract-stack {
+  position: relative;
+  margin: auto auto 0;
+  width: min(90%, 375px);
+  height: 146px;
+}
+.contract-sheet,
+.contract-stack::before {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 180px;
+  background: #fffcf6;
+  box-shadow: 0 6px 20px #4a372623;
+}
+.contract-stack::before {
+  content: '';
+  transform: translate(9px, 12px) rotate(4deg);
+  background: #f4ecdd;
+}
+.contract-sheet {
+  padding: 17px 21px;
+  transform: translateY(calc(var(--shift) * 1.2)) rotate(var(--sheet-angle));
+  transition: transform 400ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.contract-letterhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--wine);
+  font: 16px/1 var(--serif);
+}
+.contract-sheet > strong {
+  display: block;
+  margin-top: 12px;
+  font: normal clamp(22px, 2vw, 29px) / 1.1 var(--serif);
+}
+.contract-party,
+.contract-total {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.contract-party {
+  margin-top: 4px;
+  color: #65574e;
+}
+.contract-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #dacfbe;
+  opacity: var(--reveal);
+  transition: opacity 280ms ease;
+}
+
+.workspace-stock {
+  background: #302c25;
+  color: #fff9f1;
+}
+.stock-photo,
+.workspace-stock::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stock-photo {
+  object-fit: cover;
+  object-position: 55% 45%;
+  transform: scale(calc(1 + var(--reveal) * 0.04));
+  transition: transform 500ms ease;
+}
+.workspace-stock::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(95deg, #160f11d9, #1b121744 82%),
+    linear-gradient(0deg, #130f13aa, transparent 60%);
+}
+.stock-tag,
+.pay-slip {
+  margin-top: auto;
+}
+.stock-tag > span,
+.pay-slip > span {
+  display: block;
+  font-size: 13px;
+}
+.stock-tag > strong,
+.pay-slip > strong {
+  display: block;
+  width: fit-content;
+  margin: 4px 0 10px;
+  font: normal clamp(36px, 3.15vw, 52px) / 1 var(--serif);
+  letter-spacing: -0.045em;
+}
+.stock-tag small {
+  display: block;
+  font-size: 13px;
+}
+.workspace-payroll {
+  background: #ede6dc;
+}
+.pay-slip > span {
+  color: #66564f;
+}
+.pay-slip > strong {
+  color: var(--wine);
+}
+.pay-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font-size: 12px;
+}
+.pay-breakdown b {
+  white-space: nowrap;
+}
+.workspace-analytics {
+  background: #e2e6df;
+  color: #27382d;
+}
+.revenue-chart {
+  margin: auto 0 0;
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.revenue-chart > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px;
+}
+.revenue-chart dd {
+  margin: 0;
+  opacity: var(--reveal);
+  font-variant-numeric: tabular-nums;
+  transition: opacity 260ms ease;
+}
+.revenue-chart > div::after {
+  content: '';
+  grid-column: 1 / -1;
+  width: var(--share);
+  height: 4px;
+  border-radius: 0 2px 2px 0;
+  background: #5f7866;
+  transform-origin: left;
+  transform: scaleX(calc(0.88 + var(--reveal) * 0.12));
+  transition: transform 360ms ease;
+}
+
+@media (min-width: 961px) {
+  .workspace-orders,
+  .workspace-contracts {
+    min-height: 300px;
+  }
+  .workspace-stock,
+  .workspace-payroll,
+  .workspace-analytics {
+    min-height: 255px;
+  }
+}
+@media (max-width: 960px) {
+  .workspace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-card {
+    grid-column: auto;
+    min-height: 250px;
+  }
+  .workspace-orders {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .workspace-card {
+    min-height: 230px;
+  }
+  .workspace-orders {
+    grid-column: auto;
+  }
+  .workspace-contracts {
+    min-height: 268px;
+  }
+  .ledger-line {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 7px;
+    font-size: 13px;
+  }
+  .ledger-line > span,
+  .ledger-line small {
+    font-size: 11px;
+  }
+  .ledger-detail {
+    margin-left: 48px;
+  }
+  .contract-stack {
+    width: min(96%, 375px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-card *,
+  .workspace-card::after,
+  .revenue-chart > div::after {
+    transition: none;
+  }
+}
