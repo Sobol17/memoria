@@ -1,0 +1,79 @@
+@font-face {
+  font-family: Onest;
+  src: url('./fonts/onest-400.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Onest;
+  src: url('./fonts/onest-700.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --paper: #f9f7f3;
+  --ink: #292426;
+  --wine: #532d3b;
+  --muted: #6c6565;
+  --line: #e0dcd5;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Onest, Arial, sans-serif;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #997443;
+  outline-offset: 4px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: normal 31px/1 var(--serif);
+  letter-spacing: -1.5px;
+  color: var(--wine);
+  text-decoration: none;
+}
+.brand img {
+  display: block;
+}
+.icon {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

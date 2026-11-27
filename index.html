@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f7f3" />
+    <meta
+      name="description"
+      content="Мемория — демо CRM для ритуального бюро. Заявки, продажа атрибутики, договоры, склад, расчёт зарплаты и аналитика."
+    />
+    <link rel="icon" href="./site/mark.svg" />
+    <link rel="stylesheet" href="./site/landing.css" />
+    <title>Мемория — CRM для ритуального бюро</title>
+  </head>
+  <body>
+    <header class="mast wrap">
+      <a class="brand" href="./" aria-label="Мемория, главная"
+        ><img src="./site/mark.svg" alt="" width="40" height="40" />Мемория</a
+      >
+      <nav aria-label="Главное меню">
+        <a href="#features">Возможности</a
+        ><a href="#process">Как это работает</a><a href="#trial">Стоимость</a>
+      </nav>
+      <a class="btn header-btn" href="./crm/"
+        ><svg class="icon"><use href="./site/icons.svg#grid" /></svg>Открыть
+        CRM</a
+      >
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <img
+          class="hero-photo"
+          src="./site/hero.webp"
+          alt=""
+          fetchpriority="high"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <h1 id="hero-title">Ритуальное бюро<br />в одной системе</h1>
+          <p>
+            Принимайте заявки, оформляйте договоры и продавайте атрибутику. В
+            CRM видно, что осталось на складе и сколько заработал каждый агент.
+          </p>
+          <div class="hero-actions">
+            <a class="btn light-btn demo-link" href="./crm/"
+              >Смотреть ДЕМО<svg
+                class="icon"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <use href="./site/icons.svg#arrow-right" /></svg></a
+            ><a class="hero-link" href="#features">Возможности CRM</a>
+          </div>
+        </div>
+      </section>
+      <section id="features" class="features wrap">
+        <div class="section-heading">
+          <h2>Ваше рабочее место</h2>
+          <p>
+            Выберите раздел и посмотрите, как вести заявки, склад и расчёты с
+            сотрудниками.
+          </p>
+        </div>
+        <div class="module-tabs" role="tablist" aria-label="Раздел CRM">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="module-preview"
+            id="tab-orders"
+            data-id="orders"
+          >
+            Заявки
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="module-preview"
+            id="tab-contracts"
+            data-id="contracts"
+          >
+            Договоры
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="module-preview"
+            id="tab-stock"
+            data-id="stock"
+          >
+            Склад
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="module-preview"
+            id="tab-payroll"
+            data-id="payroll"
+          >
+            Зарплата
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="module-preview"
+            id="tab-analytics"
+            data-id="analytics"
+          >
+            Аналитика
+          </button>
+        </div>
+        <div
+          class="module-panel"
+          id="module-preview"
+          role="tabpanel"
+          aria-labelledby="tab-orders"
+        >
+          <div class="panel-copy">
+            <h3 id="module-title">Принимайте заявки</h3>
+            <p id="module-text">
+              Записывайте контакты семьи и дату церемонии. Добавляйте товары и
+              услуги из каталога, чтобы сразу назвать заказчику стоимость.
+            </p>
+            <a id="module-link" class="module-link" href="./crm/#orders"
+              >Откройте журнал заявок</a
+            >
+          </div>
+          <div class="mini-crm" data-screen="orders">
+            <div class="mini-toolbar">
+              <span class="mini-brand"
+                ><img
+                  src="./site/mark.svg"
+                  alt=""
+                  width="26"
+                  height="26"
+                />Мемория</span
+              ><span class="mini-demo">Демо CRM</span>
+            </div>
+            <table class="sample">
+              <caption id="sample-title">
+                Журнал заявок
+              </caption>
+              <thead>
+                <tr id="sample-head">
+                  <th scope="col">Номер</th>
+                  <th scope="col">Заказчик</th>
+                  <th scope="col">Статус</th>
+                </tr>
+              </thead>
+              <tbody id="sample-table">
+                <tr>
+                  <td>М-1049</td>
+                  <td>Ольга Белова</td>
+                  <td>Новая</td>
+                </tr>
+                <tr>
+                  <td>М-1048</td>
+                  <td>Андрей Лебедев</td>
+                  <td>В работе</td>
+                </tr>
+                <tr>
+                  <td>М-1047</td>
+                  <td>Наталья Соколова</td>
+                  <td>Договор оформлен</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="wrap process-layout">
+          <div class="journey-heading">
+            <h2 id="process-title">Как проходит заказ</h2>
+            <div class="journey-tools">
+              <button type="button" id="journey-playback" hidden>Пауза</button>
+              <a href="./crm/#order/1044">Открыть заказ М-1044 в CRM</a>
+            </div>
+          </div>
+          <fieldset class="journey-map">
+            <legend class="visually-hidden">Выберите этап заказа М-1044</legend>
+            <label class="journey-stop">
+              <input
+                type="radio"
+                name="order-stage"
+                value="intake"
+                aria-label="Заявка"
+                checked
+              />
+              <span class="journey-node" aria-hidden="true"
+                ><svg class="icon"><use href="./site/icons.svg#orders" /></svg
+              ></span>
+              <span class="journey-name">Заявка</span>
+              <span class="journey-description"
+                >Запишите контакты семьи и согласуйте дату церемонии.</span
+              > </label
+            ><label class="journey-stop">
+              <input
+                type="radio"
+                name="order-stage"
+                value="estimate"
+                aria-label="Смета"
+              />
+              <span class="journey-node" aria-hidden="true"
+                ><svg class="icon"><use href="./site/icons.svg#book" /></svg
+              ></span>
+              <span class="journey-name">Смета</span>
+              <span class="journey-description"
+                >Подберите товары и услуги. Согласуйте итоговую сумму с
+                заказчиком.</span
+              > </label
+            ><label class="journey-stop">
+              <input
+                type="radio"
+                name="order-stage"
+                value="contract"
+                aria-label="Договор"
+              />
+              <span class="journey-node" aria-hidden="true"
+                ><svg class="icon">
+                  <use href="./site/icons.svg#contracts" /></svg
+              ></span>
+              <span class="journey-name">Договор</span>
+              <span class="journey-description"
+                >Оформите документ по смете. Товары из договора спишутся со
+                склада.</span
+              > </label
+            ><label class="journey-stop">
+              <input
+                type="radio"
+                name="order-stage"
+                value="closed"
+                aria-label="Завершение"
+              />
+              <span class="journey-node" aria-hidden="true"
+                ><svg class="icon">
+                  <use href="./site/icons.svg#analytics" /></svg
+              ></span>
+              <span class="journey-name">Завершение</span>
+              <span class="journey-description"
+                >Закройте заказ. Выручка попадёт в отчёт, а агенту начислится
+                зарплата.</span
+              >
+            </label>
+          </fieldset>
+          <div class="journey-record">
+            <dl aria-live="polite" aria-atomic="true" id="journey-facts">
+              <div>
+                <dt>Заказчик</dt>
+                <dd>Марина Котова</dd>
+              </div>
+              <div>
+                <dt>Ответственный агент</dt>
+                <dd>Анна Миронова</dd>
+              </div>
+            </dl>
+            <button type="button" class="journey-next" id="journey-next" hidden>
+              <span>Перейти к смете</span
+              ><svg class="icon" aria-hidden="true">
+                <use href="./site/icons.svg#arrow-right" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        id="operations"
+        class="operations wrap"
+        aria-labelledby="operations-title"
+      >
+        <div class="section-heading">
+          <h2 id="operations-title">Склад, зарплата и выручка</h2>
+          <p>
+            Агент оформляет продажу в салоне один раз. Поменяйте количество
+            венков и посмотрите, что увидят кладовщик, продавец и руководитель.
+          </p>
+        </div>
+        <div class="sale-layout">
+          <figure class="sale-example">
+            <img
+              class="sale-photo"
+              src="./site/lily-wreath.webp"
+              width="1040"
+              height="693"
+              loading="lazy"
+              alt="Венок из белых лилий с бордовой лентой"
+            />
+            <figcaption>
+              <div>
+                <h3>Венок из белых лилий</h3>
+                <p><span id="sale-price">6 400 ₽</span> за штуку</p>
+              </div>
+              <div
+                class="quantity-control"
+                role="group"
+                aria-label="Количество венков в примере продажи"
+              >
+                <button
+                  type="button"
+                  id="sale-less"
+                  aria-label="Уменьшить количество венков"
+                  disabled
+                >
+                  −
+                </button>
+                <output id="sale-quantity" aria-label="Количество венков"
+                  >1</output
+                >
+                <button
+                  type="button"
+                  id="sale-more"
+                  aria-label="Увеличить количество венков"
+                >
+                  +
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="sale-results">
+            <article class="sale-result">
+              <div class="result-title">
+                <h3><a href="./crm/#stock">Остаток на складе</a></h3>
+                <strong id="sale-stock">18 шт.</strong>
+              </div>
+              <p id="stock-explanation">
+                До продажи было 19 шт. В журнале движений видно, по какой
+                продаже списан каждый товар.
+              </p>
+            </article>
+            <article class="sale-result">
+              <div class="result-title">
+                <h3><a href="./crm/#payroll">Зарплата продавца</a></h3>
+                <strong id="sale-pay">1 520 ₽</strong>
+              </div>
+              <p>
+                <span id="pay-formula">Ставка 1 200 ₽ и 5 % от продажи.</span> В
+                ведомости есть расчёт по каждому заказу и выгрузка в Excel.
+              </p>
+            </article>
+            <article class="sale-result">
+              <div class="result-title">
+                <h3><a href="./crm/#analytics">Выручка за день</a></h3>
+                <strong id="sale-revenue">+6 400 ₽</strong>
+              </div>
+              <p>
+                Продажа попадает в отчёт за выбранный период. Руководитель видит
+                средний чек и сколько принесла розница по сравнению с услугами.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="trial wrap" id="trial" aria-labelledby="trial-title">
+        <div class="trial-copy">
+          <h2 id="trial-title">14 дней бесплатно</h2>
+          <p>
+            Проведите первые заказы вместе с командой. Проверьте, удобно ли
+            агентам оформлять договоры, а руководителю — сверять остатки и
+            зарплату.
+          </p>
+        </div>
+        <div class="trial-price">
+          <p>После пробного периода</p>
+          <div><strong>9 990 ₽</strong><span>в месяц</span></div>
+        </div>
+        <div class="trial-actions">
+          <a
+            class="btn light-btn"
+            href="https://max.ru/u/f9LHodD0cOIUaY5eYZxIeN9gC0uRjzScexWE5jFE-eNj7Q5DgPiHirVXPGY"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Обсудить пробный период</a
+          ><a class="hero-link" href="./crm/">Посмотреть демо</a>
+        </div>
+      </section>
+      <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+        <h2 id="faq-title">Ответы на вопросы</h2>
+        <div>
+          <details>
+            <summary>С чего начать знакомство с CRM?</summary>
+            <div class="faq-answer">
+              <p>
+                Откройте <a href="./crm/#orders">журнал заявок</a>, выберите
+                заказ и посмотрите его смету. Чтобы проверить свой сценарий,
+                создайте новую заявку с вымышленными данными.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Можно ли посмотреть готовый договор?</summary>
+            <div class="faq-answer">
+              <p>
+                Да. В <a href="./crm/#contracts">реестре договоров</a> откройте
+                документ. Его можно скачать в Word, распечатать или сохранить в
+                PDF через окно печати.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Как CRM учитывает розничную продажу?</summary>
+            <div class="faq-answer">
+              <p>
+                Когда продавец оформляет продажу в салоне, товар списывается со
+                склада, сумма попадает в выручку, а продавцу начисляются ставка
+                и процент. Посмотрите, как меняются цифры,
+                <a href="#operations">на примере продажи венка</a>.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Где хранятся изменения в демо?</summary>
+            <div class="faq-answer">
+              <p>
+                Заявки, продажи и настройки сохраняются в браузере на этом
+                устройстве. Для знакомства с системой уже добавлены примерные
+                заказы, остатки и сотрудники.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Сколько стоит CRM после пробного периода?</summary>
+            <div class="faq-answer">
+              <p>
+                Первые 14 дней бесплатны. Затем стоимость составляет 9 990 ₽ в
+                месяц. Обсудить подключение можно в MAX — ссылка есть в
+                <a href="#trial">условиях пробного периода</a>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-directory">
+          <div class="footer-brand">
+            <a class="brand" href="./"
+              ><img
+                src="./site/mark.svg"
+                width="40"
+                height="40"
+                alt=""
+              />Мемория</a
+            >
+            <p>
+              CRM для ритуальных бюро и салонов. От первого звонка семьи до
+              договора, продажи и расчёта с агентом.
+            </p>
+          </div>
+          <nav aria-label="О продукте">
+            <h3>О продукте</h3>
+            <a href="#features">Ваше рабочее место</a
+            ><a href="#process">Как проходит заказ</a
+            ><a href="#operations">Пример продажи</a
+            ><a href="#trial">Условия и стоимость</a
+            ><a href="#faq">Ответы на вопросы</a>
+          </nav>
+          <nav aria-label="Разделы демо">
+            <h3>Разделы демо</h3>
+            <a href="./crm/#orders">Заявки</a
+            ><a href="./crm/#contracts">Договоры</a
+            ><a href="./crm/#stock">Склад и продажи</a
+            ><a href="./crm/#payroll">Зарплата сотрудников</a
+            ><a href="./crm/#analytics">Аналитика бюро</a>
+          </nav>
+          <div class="footer-contact">
+            <h3>Подключение</h3>
+            <p>
+              Напишите, как вы ведёте заказы сейчас и что хотите проверить за 14
+              дней.
+            </p>
+            <a
+              class="module-link"
+              href="https://max.ru/u/f9LHodD0cOIUaY5eYZxIeN9gC0uRjzScexWE5jFE-eNj7Q5DgPiHirVXPGY"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Написать в MAX</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Мемория · CRM для ритуального бизнеса</span
+          ><a href="#hero-title">К началу страницы</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="./site/landing.js"></script>
+  </body>
+</html>
