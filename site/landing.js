@@ -1,4 +1,5 @@
 import { startMotion, refreshSale, reducedMotion } from './motion.js'
+import { setupShowreel } from './showreel.js'
 import {
   apply,
   seed,
@@ -182,4 +183,5 @@ for (const item of document.querySelectorAll('#faq details')) {
   })
 }
 
+setupShowreel()
 startMotion()

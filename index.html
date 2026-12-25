@@ -43,13 +43,23 @@
           </p>
           <div class="hero-actions">
             <a class="btn light-btn demo-link" href="./crm/"
-              >Смотреть ДЕМО<svg
+              >Открыть демо<svg
                 class="icon"
                 aria-hidden="true"
                 focusable="false"
               >
-                <use href="./site/icons.svg#arrow-right" /></svg></a
-            ><a class="hero-link" href="#features">Возможности CRM</a>
+                <use href="./site/icons.svg#arrow-right" /></svg></a>
+            <button
+              type="button"
+              class="showreel-open"
+              aria-haspopup="dialog"
+              aria-controls="showreel"
+              aria-label="Смотреть видеообзор CRM, 53 секунды"
+              hidden
+            >
+              <svg class="icon" aria-hidden="true"><use href="./site/icons.svg#play" /></svg>
+              Видеообзор <span>0:53</span>
+            </button>
           </div>
         </div>
       </section>
@@ -611,6 +621,21 @@
         </div>
       </div>
     </footer>
+    <dialog id="showreel" class="showreel" aria-label="Видеообзор «Мемории»">
+      <div class="showreel-bar">
+        <div role="group" aria-label="Формат видео">
+          <button type="button" data-format="wide" aria-label="Горизонтальный формат 16:9">16:9</button>
+          <button type="button" data-format="tall" aria-label="Вертикальный формат 9:16">9:16</button>
+        </div>
+        <button type="button" class="showreel-close" aria-label="Закрыть видео" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <video controls playsinline aria-label="От приёма заявки до расчёта прибыли и аналитики бюро"></video>
+      <p role="alert" hidden>Не удалось воспроизвести видео. <a download>Скачать MP4</a></p>
+    </dialog>
     <script type="module" src="./site/landing.js"></script>
   </body>
 </html>
