@@ -11,6 +11,7 @@ import {
   TYPES,
 } from './model.js'
 import { options } from './ui.jsx'
+import { TeamSelect } from './Teams.jsx'
 
 function Field({ label, children, wide }) {
   return (
@@ -114,6 +115,12 @@ export default function OrderForm({ state, order, close, save }) {
           {text('born', 'Дата рождения', { type: 'date' })}
           {text('died', 'Дата ухода', { type: 'date' })}
           {text('ceremony', 'Дата церемонии', { type: 'date' })}
+          <TeamSelect
+            state={state}
+            order={data}
+            value={data.team}
+            onChange={(team) => change('team', team)}
+          />
           {data.type === 'Груз 200' && (
             <>
               {text('origin', 'Пункт отправления')}

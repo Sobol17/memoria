@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import dayjs from 'dayjs'
+import { ProfitReport } from './Profit.jsx'
+import { totalOf } from './workforce.js'
 import {
   BarChartOutlined,
   FileDoneOutlined,
@@ -109,6 +111,8 @@ export function Overview({ state, newOrder }) {
                 <p>
                   {upcoming.deceased} <br />
                   {upcoming.place}
+                  <br />
+                  {upcoming.team?.name || 'Бригада не назначена'}
                 </p>
                 <a href={'#order/' + upcoming.id}>Заявка {code(upcoming)}</a>
               </>
@@ -198,6 +202,13 @@ function Trend({ completed, days }) {
 export function Analytics({ state }) {
   const [days, setDays] = useState(30),
     data = report(state, days)
+  const wages = totalOf(data.entries, 'total')
+  const share = (part, total) =>
+    total
+      ? ((100 * part) / total).toLocaleString('ru-RU', {
+          maximumFractionDigits: 1,
+        }) + ' %'
+      : '—'
   const breakdown = [...TYPES, RETAIL].map((type) => {
     const rows = data.completed.filter((o) => o.type === type)
     return { type, count: rows.length, total: sum(rows.map(orderAmount)) }
@@ -246,6 +257,49 @@ export function Analytics({ state }) {
           </dl>
         </section>
       </div>
+      <ProfitReport state={state} orders={data.completed} />
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Выезды бригад</h2>
+          <a href="#teams">Все бригады</a>
+        </div>
+        <GridTable
+          headers={[
+            'Бригада',
+            'Выезды',
+            'Выручка заказов',
+            'Начислено бригаде',
+            'За выезд',
+            'Доля в выручке',
+          ]}
+          empty="Создайте бригаду и назначьте её на выезд."
+          rows={state.teams.map((team) => {
+            const orders = data.completed.filter((o) => o.team?.id === team.id)
+            const revenue = sum(orders.map(orderAmount))
+            const cost = totalOf(
+              data.entries.filter((row) => row.team?.id === team.id),
+              'total',
+            )
+            return (
+              <tr key={team.id}>
+                <td>
+                  <strong>{team.name}</strong>
+                </td>
+                <td>{orders.length}</td>
+                <td>{money(revenue)}</td>
+                <td>{money(cost)}</td>
+                <td>{orders.length ? money(cost / orders.length) : '—'}</td>
+                <td className="numeric">{share(cost, revenue)}</td>
+              </tr>
+            )
+          })}
+        />
+        <p className="team-note">
+          По всему бюро с учётом ответственных и продавцов начислено{' '}
+          <b>{money(wages)}</b>
+          {data.revenue > 0 && <> · {share(wages, data.revenue)} выручки</>}.
+        </p>
+      </section>
       <section className="panel">
         <div className="panel-head">
           <h2>По видам заказов</h2>

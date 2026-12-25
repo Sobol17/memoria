@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f9f7f3" />
     <meta
       name="description"
-      content="Мемория — демо CRM для ритуального бюро. Заявки, продажа атрибутики, договоры, склад, расчёт зарплаты и аналитика."
+      content="Мемория — демо CRM для ритуального бюро. Заявки, продажа атрибутики, договоры, склад, бригады, выплаты и аналитика."
     />
     <link rel="icon" href="./site/mark.svg" />
     <link rel="stylesheet" href="./site/landing.css" />
@@ -19,7 +19,7 @@
       >
       <nav aria-label="Главное меню">
         <a href="#features">Возможности</a
-        ><a href="#process">Как это работает</a><a href="#trial">Стоимость</a>
+        ><a href="#process">Как это работает</a><a href="#trial">Тарифы</a>
       </nav>
       <a class="btn header-btn" href="./crm/"
         ><svg class="icon"><use href="./site/icons.svg#grid" /></svg>Открыть
@@ -39,7 +39,7 @@
           <h1 id="hero-title">Ритуальное бюро<br />в одной системе</h1>
           <p>
             Принимайте заявки, оформляйте договоры и продавайте атрибутику. В
-            CRM видно, что осталось на складе и сколько заработал каждый агент.
+            CRM видно, что осталось на складе и сколько выплатить сотрудникам.
           </p>
           <div class="hero-actions">
             <a class="btn light-btn demo-link" href="./crm/"
@@ -129,13 +129,28 @@
             </div>
           </a>
           <a
+            class="workspace-card workspace-teams"
+            href="./crm/#teams"
+            aria-labelledby="teams-name"
+            aria-describedby="teams-copy"
+          >
+            <h3 id="teams-name">Бригады</h3>
+            <p id="teams-copy">Назначайте бригаду на выезд и проверяйте, кто занят в день церемонии.</p>
+            <div class="roster">
+              <span>Основная · М-1044</span>
+              <div><b>Олег Крылов</b>Бригадир</div>
+              <div><b>Илья Ветров</b>Водитель</div>
+              <div><b>Роман Зуев</b>Рабочий</div>
+            </div>
+          </a>
+          <a
             class="workspace-card workspace-payroll"
             href="./crm/#payroll"
             aria-labelledby="payroll-name"
             aria-describedby="payroll-copy"
           >
             <h3 id="payroll-name">Зарплата</h3>
-            <p id="payroll-copy">Считайте ставку и процент агента по каждому заказу.</p>
+            <p id="payroll-copy">Сверяйте начисления и отмечайте выплаты сотрудникам.</p>
             <div class="pay-slip">
               <span>Анна Миронова · М-1044</span>
               <strong>3 370 ₽</strong>
@@ -152,7 +167,7 @@
             aria-describedby="analytics-copy"
           >
             <h3 id="analytics-name">Аналитика</h3>
-            <p id="analytics-copy">Сравнивайте выручку по видам заказов.</p>
+            <p id="analytics-copy">Сравнивайте выручку по видам заказов и расходы на выезды.</p>
             <dl class="revenue-chart">
               <div style="--share: 100%">
                 <dt>Комплекс услуг</dt>
@@ -171,6 +186,29 @@
                 <dd>1 300 ₽</dd>
               </div>
             </dl>
+          </a>
+          <a class="workspace-card workspace-schedule" href="./crm/#dispatch"
+             aria-labelledby="schedule-name" aria-describedby="schedule-copy">
+            <h3 id="schedule-name">Диспетчерская</h3>
+            <p id="schedule-copy">Проверьте свободные часы бригад, катафалков и залов перед выездом.</p>
+            <div class="sample-agenda" aria-hidden="true">
+              <div><span>Основная</span><b>09:00–11:00</b></div>
+              <div><span>Катафалк № 2</span><b>11:30–13:30</b></div>
+              <div><span>Большой зал</span><b>11:30–13:30</b></div>
+            </div>
+          </a>
+          <a class="workspace-card workspace-profit" href="./crm/#analytics"
+             aria-labelledby="profit-name" aria-describedby="profit-copy">
+            <h3 id="profit-name">Рентабельность</h3>
+            <p id="profit-copy">Смотрите, сколько остаётся от заказа после закупок, оплаты труда и транспорта.</p>
+            <div class="pay-slip">
+              <span>Прибыль · М-1044</span>
+              <strong id="sample-profit"></strong>
+              <div class="pay-breakdown">
+                <span>Расходы <b id="sample-cost"></b></span>
+                <span>Рентабельность <b id="sample-margin"></b></span>
+              </div>
+            </div>
           </a>
         </div>
       </section>
@@ -238,8 +276,8 @@
               ></span>
               <span class="journey-name">Завершение</span>
               <span class="journey-description"
-                >Закройте заказ. Выручка попадёт в отчёт, а агенту начислится
-                зарплата.</span
+                >Закройте заказ. Выручка попадёт в отчёт, а агент и бригада
+                получат начисления.</span
               >
             </label>
           </fieldset>
@@ -351,26 +389,65 @@
         </div>
       </section>
       <section class="trial wrap" id="trial" aria-labelledby="trial-title">
-        <div class="trial-copy">
-          <h2 id="trial-title">14 дней бесплатно</h2>
-          <p>
-            Проведите первые заказы вместе с командой. Проверьте, удобно ли
-            агентам оформлять договоры, а руководителю — сверять остатки и
-            зарплату.
-          </p>
+        <div class="section-heading">
+          <h2 id="trial-title">Тарифы</h2>
+          <p>Первые 14 дней бесплатно на любом тарифе. В демо открыты все разделы CRM.</p>
         </div>
-        <div class="trial-price">
-          <p>После пробного периода</p>
-          <div><strong>9 990 ₽</strong><span>в месяц</span></div>
+        <div class="plans">
+          <article class="plan">
+            <h3>Старт</h3>
+            <p>Для агента, который сам ведёт заказы и оформляет документы.</p>
+            <div class="plan-price"><strong>4 990 ₽</strong> в месяц</div>
+            <ul>
+              <li>Заявки и даты церемоний</li>
+              <li>Сметы из шаблонов и скидки</li>
+              <li>Договоры в Word и печать</li>
+              <li>Реестр договоров с поиском</li>
+              <li>Выручка и средний чек</li>
+            </ul>
+            <a class="btn" href="./crm/#orders">Посмотреть заявки
+              <svg class="icon" aria-hidden="true"><use href="./site/icons.svg#arrow-right" /></svg>
+            </a>
+          </article>
+          <article class="plan recommended">
+            <h3>Бюро <span>Рекомендуем</span></h3>
+            <p>Для салона со складом, продавцами и выездными бригадами.</p>
+            <div class="plan-price"><strong>9 990 ₽</strong> в месяц</div>
+            <ul>
+              <li>Всё из тарифа «Старт»</li>
+              <li>Склад и розничные продажи</li>
+              <li>Предупреждения об остатках</li>
+              <li>Состав бригад и выезды</li>
+              <li>Расчёт зарплаты и выплаты</li>
+            </ul>
+            <a class="btn light-btn" href="./crm/#teams">Посмотреть бригады
+              <svg class="icon" aria-hidden="true"><use href="./site/icons.svg#arrow-right" /></svg>
+            </a>
+          </article>
+          <article class="plan">
+            <h3>Управление</h3>
+            <p>Для руководителя, который планирует выезды и следит за прибылью.</p>
+            <div class="plan-price"><strong>14 990 ₽</strong> в месяц</div>
+            <ul>
+              <li>Всё из тарифа «Бюро»</li>
+              <li>Диспетчерская с календарём</li>
+              <li>Рентабельность каждого заказа</li>
+              <li>Сравнение затрат на бригады</li>
+              <li>Выплаты по ведомости и Excel</li>
+            </ul>
+            <a class="btn" href="./crm/#dispatch">Открыть диспетчерскую
+              <svg class="icon" aria-hidden="true"><use href="./site/icons.svg#arrow-right" /></svg>
+            </a>
+          </article>
         </div>
         <div class="trial-actions">
+          <span>Хотите попробовать CRM на своих заказах?</span>
           <a
-            class="btn light-btn"
+            class="module-link"
             href="https://max.ru/u/f9LHodD0cOIUaY5eYZxIeN9gC0uRjzScexWE5jFE-eNj7Q5DgPiHirVXPGY"
             target="_blank"
             rel="noopener noreferrer"
-            >Обсудить пробный период</a
-          ><a class="hero-link" href="./crm/">Посмотреть демо</a>
+            >Обсудить подключение в MAX</a>
         </div>
       </section>
       <section id="faq" class="faq wrap" aria-labelledby="faq-title">
@@ -408,6 +485,38 @@
             </div>
           </details>
           <details>
+            <summary>Как рассчитать бригаду после выезда?</summary>
+            <div class="faq-answer">
+              <p>
+                Назначьте <a href="./crm/#teams">бригаду</a> в заявке.
+                Когда вы завершите заказ, CRM рассчитает ставку и процент каждого участника.
+                В разделе <a href="./crm/#payroll">«Зарплата»</a> можно отметить
+                выплату целиком или частично и проверить остаток по каждому человеку.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Как проверить, свободны ли зал и катафалк?</summary>
+            <div class="faq-answer">
+              <p>
+                Откройте <a href="./crm/#dispatch">диспетчерскую</a> и выберите день.
+                В календаре видны занятые часы каждой бригады, машины и зала.
+                При пересечении CRM покажет номер заявки, которая уже занимает это время.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Как считается рентабельность заказа?</summary>
+            <div class="faq-answer">
+              <p>
+                Из суммы после скидки вычитаются закупка товаров, себестоимость услуг,
+                зарплата, транспорт и прочие прямые расходы. Доля оставшейся прибыли
+                в выручке показывается в карточке заказа и в <a href="./crm/#analytics">аналитике</a>.
+                Общие расходы бюро и налоги в расчёт не входят.
+              </p>
+            </div>
+          </details>
+          <details>
             <summary>Где хранятся изменения в демо?</summary>
             <div class="faq-answer">
               <p>
@@ -421,9 +530,9 @@
             <summary>Сколько стоит CRM после пробного периода?</summary>
             <div class="faq-answer">
               <p>
-                Первые 14 дней бесплатны. Затем стоимость составляет 9 990 ₽ в
-                месяц. Обсудить подключение можно в MAX — ссылка есть в
-                <a href="#trial">условиях пробного периода</a>.
+                Первые 14 дней бесплатны. Дальше «Старт» стоит 4 990 ₽,
+                «Бюро» — 9 990 ₽, «Управление» — 14 990 ₽ в месяц.
+                <a href="#trial">Сравнить тарифы</a>.
               </p>
             </div>
           </details>
@@ -452,7 +561,7 @@
             <a href="#features">Ваше рабочее место</a
             ><a href="#process">Как проходит заказ</a
             ><a href="#operations">Пример продажи</a
-            ><a href="#trial">Условия и стоимость</a
+            ><a href="#trial">Тарифы</a
             ><a href="#faq">Ответы на вопросы</a>
           </nav>
           <nav aria-label="Разделы демо">
@@ -460,7 +569,9 @@
             <a href="./crm/#orders">Заявки</a
             ><a href="./crm/#contracts">Договоры</a
             ><a href="./crm/#stock">Склад и продажи</a
-            ><a href="./crm/#payroll">Зарплата сотрудников</a
+            ><a href="./crm/#dispatch">Диспетчерская</a
+            ><a href="./crm/#teams">Бригады и выезды</a
+            ><a href="./crm/#payroll">Зарплата и выплаты</a
             ><a href="./crm/#analytics">Аналитика бюро</a>
           </nav>
           <div class="footer-contact">

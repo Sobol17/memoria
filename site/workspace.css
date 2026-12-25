@@ -13,7 +13,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  grid-column: span 4;
+  grid-column: span 6;
   min-width: 0;
   overflow: hidden;
   border-radius: 12px;
@@ -229,6 +229,29 @@
   display: block;
   font-size: 13px;
 }
+.workspace-teams {
+  background: #e9e1e4;
+  color: #4a2937;
+}
+.roster {
+  margin-top: auto;
+  font-size: 13px;
+}
+.roster > span {
+  display: block;
+  margin-bottom: 8px;
+}
+.roster > div {
+  padding: 7px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid #d5c4ca;
+}
+.roster b {
+  font-size: 15px;
+  font-weight: 400;
+}
 .workspace-payroll {
   background: #ede6dc;
 }
@@ -300,9 +323,6 @@
     grid-column: auto;
     min-height: 250px;
   }
-  .workspace-orders {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 600px) {
   .workspace-grid {
@@ -339,5 +359,62 @@
   .workspace-card::after,
   .revenue-chart > div::after {
     transition: none;
+  }
+}
+.workspace-schedule {
+  background: #e6e2d9;
+}
+.sample-agenda {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.sample-agenda > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 1fr) repeat(3, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.sample-agenda b {
+  grid-column: 2 / span 2;
+  padding: 7px 10px;
+  border-radius: 4px;
+  color: #5d3144;
+  background: #f7ecf0;
+  border-left: 3px solid #825266;
+  font-weight: 400;
+}
+.sample-agenda > div:nth-child(2) b {
+  grid-column: 3 / span 2;
+  color: #744b21;
+  background: #f8efdf;
+  border-color: #a16a31;
+}
+.sample-agenda > div:last-child b {
+  grid-column: 3 / span 2;
+  color: #2c5946;
+  background: #edf6f1;
+  border-color: #46725d;
+}
+.workspace-profit {
+  background: #492a38;
+  color: #fff6ec;
+}
+.workspace-profit .pay-slip > span {
+  color: #ead9db;
+}
+.workspace-profit .pay-slip > strong {
+  color: #ffefd9;
+}
+@media (max-width: 760px) {
+  .sample-agenda > div {
+    grid-template-columns: 100px 1fr;
+  }
+  .sample-agenda > div:nth-child(n) b {
+    grid-column: 2;
+  }
+  .workspace-profit h3 {
+    font-size: clamp(24px, 6.6vw, 31px);
   }
 }

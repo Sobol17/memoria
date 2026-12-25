@@ -1,8 +1,18 @@
-import { apply, seed, money, orderAmount } from '../crm/src/model.js'
+import {
+  apply,
+  seed,
+  money,
+  orderAmount,
+  orderEconomics,
+} from '../crm/src/model.js'
 
 // Run the example on a fresh in-memory copy of the same catalogue and payroll model as the CRM.
 const example = seed()
 const journeyOrder = example.orders.find((order) => order.id === 1044)
+const result = orderEconomics(example, journeyOrder)
+document.querySelector('#sample-profit').textContent = money(result.profit)
+document.querySelector('#sample-cost').textContent = money(result.total)
+document.querySelector('#sample-margin').textContent = result.margin
 const journeyAgent = example.staff.find(
   (person) => person.id === journeyOrder.staff,
 )

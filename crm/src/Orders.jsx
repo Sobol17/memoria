@@ -1,4 +1,7 @@
 import React, { useState } from 'react'
+import { OrderTrip } from './Dispatch.jsx'
+import { OrderProfit } from './Profit.jsx'
+import { AssignedCrew } from './Teams.jsx'
 import { Input, Select, Popconfirm } from 'antd'
 import {
   EditOutlined,
@@ -40,7 +43,10 @@ export function OrderRows({ orders, state, contracts = false }) {
           </td>
           <td>{o.type}</td>
           <td>{contracts ? dateText(o.contract.date) : pill(o.status)}</td>
-          <td>{state.staff.find((p) => p.id === o.staff)?.name}</td>
+          <td>
+            {state.staff.find((p) => p.id === o.staff)?.name}
+            {o.team && <small>{o.team.name}</small>}
+          </td>
           <td className="numeric">{money(net(o.lines, o.discount))}</td>
         </tr>
       ))}
@@ -55,7 +61,7 @@ export function Journal({ state, isContracts = false, newOrder }) {
       o.type !== RETAIL &&
       (!isContracts || o.contract) &&
       (status === 'all' || o.status === status) &&
-      [code(o), o.client, o.deceased, o.phone, o.type]
+      [code(o), o.client, o.deceased, o.phone, o.type, o.team?.name]
         .join(' ')
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
@@ -77,7 +83,7 @@ export function Journal({ state, isContracts = false, newOrder }) {
             allowClear
             prefix={<SearchOutlined />}
             aria-label="Поиск по журналу"
-            placeholder="Имя, номер или телефон"
+            placeholder="Имя, номер, телефон или бригада"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -98,7 +104,7 @@ export function Journal({ state, isContracts = false, newOrder }) {
     </>
   )
 }
-export function Detail({ o, state, edit, act }) {
+export function Detail({ o, state, edit, act, commit }) {
   const retail = o.type === RETAIL
   const draft = ['new', 'work'].includes(o.status)
   const pairs = [
@@ -165,6 +171,12 @@ export function Detail({ o, state, edit, act }) {
         {o.status === 'issued' && (
           <Popconfirm
             title="Завершить заказ и начислить зарплату?"
+            description={
+              o.team &&
+              'Ставки и проценты будут зафиксированы для ответственного и бригады «' +
+                o.team.name +
+                '».'
+            }
             okText="Завершить"
             cancelText="Отмена"
             onConfirm={() => act('finish')}
@@ -186,6 +198,7 @@ export function Detail({ o, state, edit, act }) {
           </Popconfirm>
         )}
       </div>
+      {!retail && <OrderTrip order={o} state={state} commit={commit} />}
       <div className="detail-layout">
         <section className="panel">
           <div className="panel-head">
@@ -211,13 +224,15 @@ export function Detail({ o, state, edit, act }) {
             <p>{state.staff.find((p) => p.id === o.staff)?.name}</p>
             {o.pay && (
               <>
-                <h3>Начислено за заказ</h3>
+                <h3>Начислено ответственному</h3>
                 <p>{money(o.pay.flat + o.pay.bonus)}</p>
               </>
             )}
           </section>
+          {!retail && <AssignedCrew state={state} order={o} commit={commit} />}
         </div>
       </div>
+      <OrderProfit order={o} state={state} commit={commit} />
       <section className="panel">
         <div className="panel-head">
           <h2>Смета</h2>

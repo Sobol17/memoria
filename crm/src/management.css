@@ -1,0 +1,418 @@
+.dispatch-panel .panel-head,
+.profit-panel .panel-head {
+  flex-wrap: wrap;
+}
+.order-trip,
+.trip-actions,
+.calendar-controls,
+.trip-legend,
+.trip-legend > span,
+.profit-summary,
+.expense-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.order-trip {
+  background: #fff;
+  padding: 15px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+.order-trip > .anticon {
+  color: var(--wine);
+  font-size: 21px;
+}
+.order-trip > div {
+  overflow-wrap: anywhere;
+}
+.trip-actions {
+  margin-left: auto;
+}
+.calendar-controls {
+  gap: 8px;
+}
+.calendar-controls .ant-input {
+  width: 160px;
+}
+.calendar-controls button {
+  min-height: 38px;
+}
+.trip-resources {
+  margin-top: 12px;
+}
+.trip-times.fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+}
+.trip-times .ant-input {
+  min-width: 0;
+}
+.trip-legend {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 18px;
+}
+.trip-legend > span {
+  gap: 7px;
+}
+.trip-legend > span::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 16px;
+}
+.week-strip button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #685960;
+  background: #faf8f6;
+  padding: 10px 0;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.week-strip button:hover {
+  background: #eee6e8;
+}
+.week-strip button[aria-pressed='true'] {
+  background: var(--wine);
+  color: white;
+}
+.week-strip small {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  background: #e9dfd9;
+  color: var(--wine);
+}
+.dispatch-scroll {
+  overflow-x: auto;
+}
+.timeline {
+  --rail: clamp(150px, 15vw, 210px);
+  min-width: calc(var(--rail) + var(--hours) * 55px);
+  padding-bottom: 6px;
+}
+.timeline-row {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  border-top: 1px solid #efebe8;
+}
+.timeline-row > span {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: white;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  border-right: 1px solid #e8e2df;
+}
+.timeline-row .anticon {
+  color: var(--tint);
+  font-size: 17px;
+}
+.timeline-row.axis,
+.axis > span {
+  color: var(--muted);
+  font-size: 12px;
+  background: #faf8f6;
+}
+.axis > div {
+  display: grid;
+  grid-template-columns: repeat(var(--hours), 1fr);
+  align-items: center;
+}
+.axis > div span {
+  padding-left: 6px;
+}
+.lanes + .lanes {
+  border-top: 1px solid var(--line);
+}
+.lanes > .text-link {
+  display: block;
+  padding: 12px 16px;
+}
+.lanes.team,
+.trip-legend span:nth-child(1) {
+  --tint: #825266;
+  --fill: #f1e4ea;
+  --text: #5d3144;
+}
+.lanes.vehicle,
+.trip-legend span:nth-child(2) {
+  --tint: #a16a31;
+  --fill: #f6ead7;
+  --text: #744b21;
+}
+.lanes.hall,
+.trip-legend span:nth-child(3) {
+  --tint: #46725d;
+  --fill: #e2eee7;
+  --text: #2c5946;
+}
+.lane {
+  position: relative;
+  min-height: 54px;
+  background: linear-gradient(to right, #eeeae6 1px, transparent 1px) left top /
+    calc(100% / var(--hours)) 100%;
+}
+.lane button {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  background: var(--fill);
+  border: 0;
+  border-radius: 5px;
+  border-left: 3px solid var(--tint);
+  padding: 0;
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  text-indent: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lane small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+.lane button:hover {
+  box-shadow: inset 0 0 0 1px var(--tint);
+}
+.trip-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid #eeeae6;
+  gap: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.trip-row small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.expense-preview,
+.profit-summary {
+  background: #faf7f4;
+  padding: 15px 20px;
+  color: #685960;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.expense-preview strong,
+.profit-summary b {
+  color: var(--ink);
+}
+.profit-summary b {
+  display: block;
+  font-size: 19px;
+  margin-top: 4px;
+}
+.profit-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) 2fr;
+  align-items: center;
+  padding: 20px;
+  gap: 14px;
+}
+.profit-total {
+  background: #e8f0ea;
+  color: #31573e;
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.profit-total.loss {
+  background: #f9ebe5;
+  color: #913f2d;
+}
+.profit-total strong {
+  display: block;
+  font: normal clamp(30px, 2.7vw, 42px)/1.2 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 5px 0 8px;
+}
+.profit-total p {
+  margin: 14px 0 0;
+}
+.negative {
+  color: #9f422c;
+}
+@media (max-width: 1110px) {
+  .sidebar nav a {
+    padding-inline: 10px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .trip-actions {
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .calendar-controls {
+    gap: 5px;
+  }
+  .calendar-controls .ant-input {
+    width: 138px;
+  }
+  .calendar-controls .button {
+    padding-inline: 9px;
+  }
+  .dispatch-panel .panel-head {
+    justify-content: center;
+  }
+  .trip-legend {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .week-strip {
+    margin: 8px;
+    gap: 4px;
+  }
+  .week-strip button {
+    position: relative;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 0 10px;
+  }
+  .week-strip small {
+    position: absolute;
+    bottom: 4px;
+    min-width: 4px;
+    height: 4px;
+    font-size: 0;
+    background: currentColor;
+  }
+  .week-strip [aria-pressed='true'] small {
+    background: white;
+  }
+  .timeline {
+    --rail: 119px;
+  }
+  .timeline-row > span {
+    padding: 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .timeline-row .anticon {
+    font-size: 14px;
+  }
+  .trip-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 12px;
+  }
+  .trip-row > div {
+    grid-column: 1;
+  }
+  .trip-row button {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .trip-row > div:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .trip-row > div:nth-child(3) small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .order-trip {
+    padding: 14px;
+  }
+  .trip-actions {
+    gap: 10px;
+  }
+  .profit-layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .profit-layout .detail-pairs {
+    padding: 0 6px;
+  }
+  .profit-summary {
+    gap: 10px 20px;
+  }
+}
+@media (max-width: 370px) {
+  .calendar-controls .ant-input {
+    width: 129px;
+    padding: 4px;
+  }
+  .calendar-controls .button {
+    padding-inline: 5px;
+  }
+  .calendar-controls {
+    gap: 3px;
+  }
+  .trip-legend {
+    gap: 8px;
+  }
+}
+@media (max-width: 620px) {
+  .profit-panel .grid-table,
+  .profit-panel tbody {
+    display: block;
+  }
+  .profit-panel thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .profit-panel tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    padding: 14px;
+    gap: 10px 6px;
+    border-top: 1px solid var(--line);
+  }
+  .profit-panel .grid-table tr td {
+    border: 0;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .profit-panel td:first-child {
+    grid-column: span 2;
+  }
+  .profit-panel td:last-child {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  .profit-panel td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+}

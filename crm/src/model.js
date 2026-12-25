@@ -1,4 +1,15 @@
 import dayjs from 'dayjs'
+import { addResource, defaultResources, validateBooking } from './dispatch.js'
+import { estimate, checkedCosts, economics } from './costs.js'
+import {
+  assignedTeam,
+  closingPay,
+  earnings,
+  payrollRows,
+  recordPayout,
+  saveEmployee,
+  saveTeam,
+} from './workforce.js'
 
 export const RETAIL = 'Розничная продажа'
 export const TYPES = ['Комплекс услуг', 'Кремация', 'Груз 200']
@@ -28,6 +39,8 @@ export const net = (lines, discount) =>
   round((gross(lines) * (100 - discount)) / 100)
 export const orderAmount = (order) =>
   order.contract?.total ?? net(order.lines, order.discount)
+export const orderEconomics = (state, order) =>
+  economics(state.staff, order, orderAmount(order))
 export const code = (order) => 'М-' + order.id
 export const lineFor = (product, qty = 1) => ({
   sku: product.id,
@@ -97,6 +110,7 @@ export function blankOrder(state) {
     type: TYPES[0],
     source: SOURCES[0],
     staff: state.staff[0].id,
+    team: null,
     discount: 0,
     note: '',
     lines: [],
@@ -171,20 +185,33 @@ function withdraw(state, order, date, prefix) {
 }
 
 function complete(state, order, date) {
-  const person = state.staff.find((p) => p.id === order.staff)
+  const [responsible, ...crew] = closingPay(
+    state.staff,
+    order,
+    orderAmount(order),
+  )
   order.closed = date
-  order.pay = {
-    flat: person.flat,
-    rate: person.rate,
-    bonus: round((orderAmount(order) * person.rate) / 100),
-  }
+  const { flat, rate, bonus } = responsible
+  order.pay = { flat, rate, bonus }
+  if (crew.length) order.crewPay = crew
   order.status = 'done'
 }
 
 export function apply(state, action, stamp = today()) {
   const next = structuredClone(state)
   const order = next.orders.find((item) => item.id === action.id)
-  if (['edit', 'work', 'issue', 'finish', 'cancel'].includes(action.type)) {
+  if (
+    [
+      'edit',
+      'work',
+      'issue',
+      'finish',
+      'cancel',
+      'assign',
+      'schedule',
+      'costs',
+    ].includes(action.type)
+  ) {
     requireThat(order, 'Заявка не найдена.')
     requireThat(
       action.rev === order.rev,
@@ -206,9 +233,14 @@ export function apply(state, action, stamp = today()) {
           action.data[key] ?? defaults[key],
         ]),
       )
+      input.team = assignedTeam(next, input.team, order?.team)
       validateDraft(next, input)
-      if (order) Object.assign(order, input)
-      else
+      if (!order || order.costs)
+        input.costs = estimate(input.lines, order?.costs)
+      if (order) {
+        Object.assign(order, input)
+        validateBooking(next, order)
+      } else
         next.orders.unshift({
           ...input,
           id: next.nextId++,
@@ -218,6 +250,40 @@ export function apply(state, action, stamp = today()) {
         })
       break
     }
+    case 'assign':
+      requireThat(draft || order.status === 'issued', 'Заказ уже закрыт.')
+      order.team = assignedTeam(next, action.team, order.team)
+      validateBooking(next, order)
+      break
+    case 'resource':
+      addResource(next, action)
+      break
+    case 'schedule': {
+      requireThat(draft || order.status === 'issued', 'Заказ уже закрыт.')
+      if (action.booking === null) {
+        delete order.booking
+        break
+      }
+      const { date, start, end, vehicle, hall } = action.booking
+      order.booking = {
+        date,
+        start,
+        end,
+        vehicle: vehicle || '',
+        hall: hall || '',
+      }
+      order.team = assignedTeam(
+        next,
+        action.team === undefined ? order.team : action.team,
+        order.team,
+      )
+      validateBooking(next, order)
+      break
+    }
+    case 'costs':
+      requireThat(order.status !== 'cancelled', 'Заявка отменена.')
+      order.costs = checkedCosts(order.lines, action.costs)
+      break
     case 'work':
       requireThat(order.status === 'new', 'Заявка уже принята.')
       order.status = 'work'
@@ -279,6 +345,7 @@ export function apply(state, action, stamp = today()) {
         type: RETAIL,
         source: 'Салон',
         saleToken: action.token,
+        costs: estimate(lines),
         client: action.client?.trim() || 'Розничный покупатель',
         lines,
         staff: action.staff,
@@ -308,21 +375,16 @@ export function apply(state, action, stamp = today()) {
       })
       break
     }
-    case 'rate': {
-      const p = next.staff.find((p) => p.id === action.staff)
-      requireThat(
-        p &&
-          Number.isFinite(action.flat) &&
-          action.flat >= 0 &&
-          Number.isFinite(action.rate) &&
-          action.rate >= 0 &&
-          action.rate <= 100,
-        'Проверьте ставку и процент.',
-      )
-      p.flat = round(action.flat)
-      p.rate = round(action.rate)
+    case 'employee':
+    case 'rate':
+      saveEmployee(next, action)
       break
-    }
+    case 'team':
+      saveTeam(next, action)
+      break
+    case 'payout':
+      recordPayout(next, action, stamp)
+      break
     default:
       throw new Error('Неизвестное действие.')
   }
@@ -332,7 +394,25 @@ export function apply(state, action, stamp = today()) {
 
 export function seed(now = today()) {
   let state = {
-    version: 1,
+    version: 2,
+    resources: defaultResources(),
+    teams: [
+      {
+        id: 'team-1',
+        rev: 1,
+        name: 'Основная',
+        lead: 'd',
+        members: ['d', 'e', 'f'],
+      },
+      {
+        id: 'team-2',
+        rev: 1,
+        name: 'Выездная',
+        lead: 'g',
+        members: ['g', 'h'],
+      },
+    ],
+    payouts: [],
     nextId: 1040,
     orders: [],
     moves: [],
@@ -357,6 +437,23 @@ export function seed(now = today()) {
         role: 'Ритуальный агент',
         flat: 1100,
         rate: 5,
+      },
+      {
+        id: 'd',
+        name: 'Олег Крылов',
+        role: 'Организатор церемоний',
+        flat: 1600,
+        rate: 0,
+      },
+      { id: 'e', name: 'Илья Ветров', role: 'Водитель', flat: 1300, rate: 0 },
+      { id: 'f', name: 'Роман Зуев', role: 'Рабочий', flat: 1000, rate: 0 },
+      { id: 'g', name: 'Иван Громов', role: 'Экспедитор', flat: 1700, rate: 0 },
+      {
+        id: 'h',
+        name: 'Сергей Назаров',
+        role: 'Водитель',
+        flat: 1400,
+        rate: 0,
       },
     ],
     products: catalog.map(([id, name, group, price, stock, min]) => ({
@@ -401,6 +498,14 @@ export function seed(now = today()) {
   ]
   examples.forEach(([client, deceased, kind, days, status], i) => {
     const date = dayjs(now).subtract(days, 'day').format('YYYY-MM-DD')
+    const day = (offset) => dayjs(now).add(offset, 'day').format('YYYY-MM-DD')
+    const slots = {
+      4: [1, '10:00', '11:30', null, 0],
+      5: [0, '14:00', '17:00', 1, null],
+      6: [0, '09:00', '11:00', 0, 0],
+      7: [0, '11:30', '13:30', 1, 1],
+    }
+    const slot = slots[i]
     const data = {
       ...blankOrder(state),
       client,
@@ -408,17 +513,45 @@ export function seed(now = today()) {
       phone: '+7 (000) 000-00-' + String(10 + i),
       type: TYPES[kind],
       staff: state.staff[i % 3].id,
+      team: [0, 3, 6].includes(i)
+        ? state.teams[0]
+        : [2, 5, 7].includes(i)
+          ? state.teams[1]
+          : null,
       source: SOURCES[i % 4],
       lines: presetLines(state, TYPES[kind]),
       address: 'г. Иркутск, ул. Примерная, 8',
       born: '1947-04-12',
       died: dayjs(date).subtract(1, 'day').format('YYYY-MM-DD'),
-      ceremony: dayjs(date).add(1, 'day').format('YYYY-MM-DD'),
-      place: 'Малый зал',
+      ceremony: slot
+        ? day(slot[0])
+        : dayjs(date).add(1, 'day').format('YYYY-MM-DD'),
+      place: kind === 2 ? '' : state.resources.hall[slot?.[4] ?? 0],
       origin: kind === 2 ? 'Иркутск' : '',
       destination: kind === 2 ? 'Ангарск' : '',
     }
     state = apply(state, { type: 'create', data }, date)
+    const created = state.orders[0]
+    created.costs.transport = [1800, 800, 2400][kind]
+    if (slot) {
+      const [offset, start, end, vehicle, hall] = slot
+      state = apply(
+        state,
+        {
+          type: 'schedule',
+          id: created.id,
+          rev: created.rev,
+          booking: {
+            date: day(offset),
+            start,
+            end,
+            vehicle: state.resources.vehicle[vehicle],
+            hall: state.resources.hall[hall],
+          },
+        },
+        date,
+      )
+    }
     for (const step of status === 'done'
       ? ['work', 'issue', 'finish']
       : status === 'issued'
@@ -448,6 +581,7 @@ export function report(state, days, until = today()) {
     (o) => o.status === 'done' && inRange(o.closed, days, until),
   )
   const revenue = sum(completed.map(orderAmount))
+  const entries = earnings(state, completed)
   return {
     completed,
     revenue,
@@ -458,11 +592,14 @@ export function report(state, days, until = today()) {
     issued: state.orders.filter(
       (o) => o.contract && inRange(o.contract.date, days, until),
     ),
-    payroll: state.staff.map((p) => {
-      const rows = completed.filter((o) => o.staff === p.id)
-      const flat = sum(rows.map((o) => o.pay.flat)),
-        bonus = round(sum(rows.map((o) => o.pay.bonus)))
-      return { ...p, rows, flatTotal: flat, bonus, total: round(flat + bonus) }
-    }),
+    entries,
+    payroll: payrollRows(state.staff, entries),
   }
+}
+
+export function restore(data) {
+  if (!Array.isArray(data?.orders) || ![1, 2].includes(data.version))
+    throw new Error('Эта версия сохранённых данных не поддерживается.')
+  if (data.version === 1) data = { ...data, version: 2, teams: [], payouts: [] }
+  return data.resources ? data : { ...data, resources: defaultResources() }
 }

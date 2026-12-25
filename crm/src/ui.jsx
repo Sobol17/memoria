@@ -4,6 +4,8 @@ import {
   FileTextOutlined,
   InboxOutlined,
   TeamOutlined,
+  CalendarOutlined,
+  WalletOutlined,
   BarChartOutlined,
   AppstoreOutlined,
   ProfileOutlined,
@@ -14,9 +16,11 @@ import { STATUS } from './model.js'
 export const nav = [
   ['overview', 'Обзор', AppstoreOutlined],
   ['orders', 'Заявки', ProfileOutlined],
+  ['dispatch', 'Диспетчерская', CalendarOutlined],
   ['contracts', 'Договоры', FileTextOutlined],
   ['stock', 'Склад', InboxOutlined],
-  ['payroll', 'Зарплата', TeamOutlined],
+  ['teams', 'Бригады', TeamOutlined],
+  ['payroll', 'Зарплата', WalletOutlined],
   ['analytics', 'Аналитика', BarChartOutlined],
 ]
 export const go = (route) => {

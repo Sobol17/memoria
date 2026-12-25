@@ -2,21 +2,21 @@ import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App as AntApp, ConfigProvider } from 'antd'
 import ru from 'antd/locale/ru_RU'
-import {
-  MenuOutlined,
-  CloseOutlined,
-  HomeOutlined,
-  LeftOutlined,
-} from '@ant-design/icons'
+import { MenuOutlined, CloseOutlined, LeftOutlined } from '@ant-design/icons'
 import { useStore } from './store.js'
 import { code } from './model.js'
 import { nav, go } from './ui.jsx'
 import { Overview, Analytics } from './Dashboard.jsx'
 import { Journal, Detail, Contract } from './Orders.jsx'
-import { Payroll, Stock } from './Operations.jsx'
+import { Stock } from './Operations.jsx'
+import Dispatch from './Dispatch.jsx'
+import Teams from './Teams.jsx'
+import Payroll from './Payroll.jsx'
 import OrderForm from './OrderForm.jsx'
 import mark from '../../site/mark.svg'
 import './style.css'
+import './workforce.css'
+import './management.css'
 
 const routeNow = () => location.hash.slice(1) || 'overview'
 function Workspace() {
@@ -92,6 +92,8 @@ function Workspace() {
   else if (path === 'order' && order)
     page = (
       <Detail
+        key={order.id}
+        commit={commit}
         o={order}
         state={state}
         edit={() => setForm({ order })}
@@ -101,8 +103,11 @@ function Workspace() {
   else if (path === 'document' && order?.contract)
     page = <Contract o={order} notify={notify} />
   else if (path === 'stock') page = <Stock state={state} commit={commit} />
-  else if (path === 'payroll')
-    page = <Payroll state={state} commit={commit} notify={notify} />
+  else if (path === 'dispatch')
+    page = <Dispatch key={id} state={state} commit={commit} initialDate={id} />
+  else if (path === 'teams') page = <Teams state={state} commit={commit} />
+  else if (path === 'payroll' && (!id || state.teams.some((t) => t.id === id)))
+    page = <Payroll teamId={id} state={state} commit={commit} notify={notify} />
   else if (path === 'analytics') page = <Analytics state={state} />
   else
     page = (
@@ -150,6 +155,7 @@ function Workspace() {
           ))}
         </nav>
         <div className="side-foot">
+          <a href="../#trial">Тарифы CRM</a>
           <a href="../">
             <LeftOutlined />
             На лендинг
