@@ -138,9 +138,9 @@
             <p id="teams-copy">Назначайте бригаду на выезд и проверяйте, кто занят в день церемонии.</p>
             <div class="roster">
               <span>Основная · М-1044</span>
-              <div><b>Олег Крылов</b>Бригадир</div>
-              <div><b>Илья Ветров</b>Водитель</div>
-              <div><b>Роман Зуев</b>Рабочий</div>
+              <div><span aria-hidden="true">ОК</span><b>Олег Крылов</b>Бригадир</div>
+              <div><span aria-hidden="true">ИВ</span><b>Илья Ветров</b>Водитель</div>
+              <div><span aria-hidden="true">РЗ</span><b>Роман Зуев</b>Рабочий</div>
             </div>
           </a>
           <a
@@ -154,9 +154,10 @@
             <div class="pay-slip">
               <span>Анна Миронова · М-1044</span>
               <strong>3 370 ₽</strong>
-              <div class="pay-breakdown workspace-detail">
-                <span>Ставка <b>1 200 ₽</b></span
-                ><span>Процент <b>2 170 ₽</b></span>
+              <div class="pay-bar" aria-hidden="true"><i></i><i></i></div>
+              <div class="pay-breakdown">
+                <span>Ставка <b>1 200 ₽</b></span>
+                <span>Процент <b>2 170 ₽</b></span>
               </div>
             </div>
           </a>
@@ -192,21 +193,30 @@
             <h3 id="schedule-name">Диспетчерская</h3>
             <p id="schedule-copy">Проверьте свободные часы бригад, катафалков и залов перед выездом.</p>
             <div class="sample-agenda" aria-hidden="true">
-              <div><span>Основная</span><b>09:00–11:00</b></div>
-              <div><span>Катафалк № 2</span><b>11:30–13:30</b></div>
-              <div><span>Большой зал</span><b>11:30–13:30</b></div>
+              <div class="agenda-hours">
+                <span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span>
+              </div>
+              <div class="agenda-slot"><span>Основная</span><b>09:00–11:00</b></div>
+              <div class="agenda-slot"><span>Катафалк № 2</span><b>11:30–13:30</b></div>
+              <div class="agenda-slot"><span>Большой зал</span><b>11:30–13:30</b></div>
             </div>
           </a>
           <a class="workspace-card workspace-profit" href="./crm/#analytics"
              aria-labelledby="profit-name" aria-describedby="profit-copy">
             <h3 id="profit-name">Рентабельность</h3>
             <p id="profit-copy">Смотрите, сколько остаётся от заказа после закупок, оплаты труда и транспорта.</p>
-            <div class="pay-slip">
-              <span>Прибыль · М-1044</span>
-              <strong id="sample-profit"></strong>
-              <div class="pay-breakdown">
-                <span>Расходы <b id="sample-cost"></b></span>
-                <span>Рентабельность <b id="sample-margin"></b></span>
+            <div class="profit-example">
+              <div class="pay-slip">
+                <span>Прибыль · М-1044</span>
+                <strong id="sample-profit">16 530 ₽</strong>
+                <span>Расходы <b id="sample-cost">26 870 ₽</b></span>
+              </div>
+              <div class="margin-ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="45" />
+                  <circle class="margin-arc" cx="50" cy="50" r="45" pathLength="100" />
+                </svg>
+                <b id="sample-margin">38,1 %</b>
               </div>
             </div>
           </a>

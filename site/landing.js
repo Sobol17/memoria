@@ -1,3 +1,4 @@
+import { startMotion, refreshSale, reducedMotion } from './motion.js'
 import {
   apply,
   seed,
@@ -13,6 +14,8 @@ const result = orderEconomics(example, journeyOrder)
 document.querySelector('#sample-profit').textContent = money(result.profit)
 document.querySelector('#sample-cost').textContent = money(result.total)
 document.querySelector('#sample-margin').textContent = result.margin
+document.querySelector('.margin-arc').style.strokeDasharray =
+  (result.profit / result.revenue) * 100 + ' 100'
 const journeyAgent = example.staff.find(
   (person) => person.id === journeyOrder.staff,
 )
@@ -55,7 +58,6 @@ const journeyStages = {
 const stageInputs = [...document.querySelectorAll('.journey-stop input')]
 const journeyFacts = document.querySelector('#journey-facts')
 const journeyNext = document.querySelector('#journey-next')
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function currentStage() {
   return stageInputs.findIndex((input) => input.checked)
@@ -103,6 +105,7 @@ const more = document.querySelector('#sale-more')
 let quantity = 1
 
 function showSale(units) {
+  const changed = quantity !== units
   quantity = Math.max(1, Math.min(wreath.stock, units))
   const simulated = apply(example, {
     type: 'sale',
@@ -140,6 +143,7 @@ function showSale(units) {
         ' шт. В журнале движений видно, по какой продаже списан товар.'
   less.disabled = quantity === 1
   more.disabled = quantity === wreath.stock
+  if (changed) refreshSale()
 }
 less.addEventListener('click', () => showSale(quantity - 1))
 more.addEventListener('click', () => showSale(quantity + 1))
@@ -177,3 +181,5 @@ for (const item of document.querySelectorAll('#faq details')) {
     }
   })
 }
+
+startMotion()

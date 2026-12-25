@@ -14,9 +14,10 @@
     "antd": "^5.27.0",
     "dayjs": "^1.11.13",
     "exceljs": "^4.4.0",
+    "jszip": "^3.10.1",
+    "motion": "^12.43.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "jszip": "^3.10.1"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "vite": "^7.2.0"

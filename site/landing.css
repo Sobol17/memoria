@@ -758,6 +758,25 @@ h2 {
   }
   .mast {
     min-height: 72px;
+    gap: 16px;
+  }
+  .mast .brand {
+    font-size: 27px;
+  }
+  .mast .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .mast nav {
+    gap: 16px;
+    margin-right: 0;
+  }
+  .mast nav a,
+  .header-btn {
+    font-size: 14px;
+  }
+  .header-btn {
+    padding-inline: 12px;
   }
   .hero-content {
     width: 73%;
@@ -792,20 +811,14 @@ h2 {
     min-height: 64px;
     gap: 8px;
   }
-  .brand {
+  .footer-brand .brand {
     font-size: 27px;
-  }
-  .mast .brand img {
-    width: 32px;
-    height: 32px;
   }
   .mast nav {
     display: none;
   }
   .header-btn {
     min-height: 44px;
-    padding-inline: 12px;
-    font-size: 14px;
   }
   .hero {
     min-height: clamp(480px, 120vw, 548px);
@@ -975,6 +988,11 @@ h2 {
     align-items: flex-start;
     flex-direction: column;
     font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .header-btn .icon {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
